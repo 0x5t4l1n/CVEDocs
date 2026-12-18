@@ -1,4 +1,4 @@
-# Live demo: CVEDocs documents its own repository at https://0x5t4l1n.github.io/CVEDocs/
+# Live demo: CVEDocs documents its own repository at https://cvedocs.w4nn4d13.in/
 name: demo
 on:
   push:

@@ -12,7 +12,7 @@ buttons, curl/wget one-liners, and search. Light and dark mode. No backend, no f
 
 Built for CVE and proof-of-concept repositories, but it works for any **public** repo.
 
-**Live demo:** https://0x5t4l1n.github.io/CVEDocs/ (this repository, documented by itself)
+**Live demo:** https://cvedocs.w4nn4d13.in/ (this repository, documented by itself)
 
 | Light | Dark |
 |---|---|

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Live demo moved to https://cvedocs.w4nn4d13.in/ (custom domain, HTTPS).
+
 ## 1.0.1
 - Rewrote the README: screenshots, badges, features, three install options, CLI reference, how it works, limits.
 - Added a live demo site (CVEDocs documents itself), CI checks, SECURITY.md, CONTRIBUTING.md and this changelog.
