@@ -1,0 +1,6 @@
+data/
+_site/
+node_modules/
+cvedocs-site/
+*.tgz
+site/data/

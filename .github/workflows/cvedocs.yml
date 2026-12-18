@@ -1,0 +1,35 @@
+# Reusable workflow: builds a CVEDocs site for the CALLING repository and deploys it to GitHub Pages.
+# Callers use:  uses: 0x5t4l1n/CVEDocs/.github/workflows/cvedocs.yml@v1   (see templates/cvedocs.yml)
+name: cvedocs (reusable)
+on:
+  workflow_call:
+    inputs:
+      framework:
+        description: "Framework repository to build from"
+        type: string
+        default: "0x5t4l1n/CVEDocs"
+      framework_ref:
+        description: "Tag or branch of the framework"
+        type: string
+        default: "v1"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.framework }}
+          ref: ${{ inputs.framework_ref }}
+      - name: Build site for this repository
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node bin/cvedocs.mjs build "$GITHUB_REPOSITORY" --out _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

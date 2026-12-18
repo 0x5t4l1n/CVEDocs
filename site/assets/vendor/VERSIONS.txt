@@ -1,0 +1,1 @@
+marked 18.4.2 (MIT), DOMPurify 3.5.1 (Apache-2.0 / MPL-2.0). Unmodified dist files.

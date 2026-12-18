@@ -1,0 +1,22 @@
+# Copy to  .github/workflows/cvedocs.yml  in the repository you want a docs site for.
+# Then: Settings > Pages > Source = "GitHub Actions". Push (or run the workflow once).
+name: cvedocs
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "17 3 * * *"        # refresh stats daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    uses: 0x5t4l1n/CVEDocs/.github/workflows/cvedocs.yml@v1

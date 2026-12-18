@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<title>CVEDocs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/cvedocs.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#/" id="brand">CVEDocs</a>
+  <nav class="links" id="links" aria-label="Primary"></nav>
+  <form id="find" class="search" role="search">
+    <svg class="si" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+    <label for="q" class="sr">Search files</label>
+    <input id="q" type="search" placeholder="Search files and code" autocomplete="off" aria-controls="sug" aria-expanded="false">
+    <kbd class="key" aria-hidden="true">/</kbd>
+    <ul id="sug" class="sug" role="listbox" hidden></ul>
+  </form>
+  <button type="button" class="theme" id="theme" aria-label="Switch to dark theme" title="Switch to dark theme">
+    <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+  </button>
+</header>
+<div class="cols">
+  <aside class="side" aria-label="Files">
+    <div id="tree"></div>
+  </aside>
+  <main id="content" tabindex="-1"><p class="empty">Loading...</p></main>
+</div>
+<footer class="foot" id="foot"></footer>
+<script src="assets/vendor/marked.min.js"></script>
+<script src="assets/vendor/purify.min.js"></script>
+<script src="assets/cvedocs.js"></script>
+</body>
+</html>
