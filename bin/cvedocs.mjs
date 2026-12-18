@@ -20,7 +20,7 @@ Usage
   cvedocs --help | --version
 
 Example
-  npx cvedocs build 0x5t4l1n/CVE-2026-150447 --out site && npx cvedocs serve site
+  cvedocs build 0x5t4l1n/CVE-2026-150447 --out site && cvedocs serve site
 `;
 
 function parse(argv) {

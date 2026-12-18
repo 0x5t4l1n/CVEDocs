@@ -6,15 +6,25 @@ file/content search. Black and white, light and dark. No backend, no front-end b
 
 Works for any **public** repo (built for `cve-*` PoC repos, not limited to them).
 
-## Quick start (npm)
+## Quick start (GitHub Packages)
+
+The package is `@0x5t4l1n/cvedocs` on the GitHub npm registry. GitHub requires a token (any GitHub
+account, `read:packages` scope) even to install public packages:
 
 ```bash
-npx cvedocs build owner/repo --out site     # fetch the repo, write a ready-to-host static site
-npx cvedocs serve site                      # preview at http://127.0.0.1:8080
+# one-time: tell npm where the @0x5t4l1n scope lives, and give it a token
+echo "@0x5t4l1n:registry=https://npm.pkg.github.com" >> ~/.npmrc
+echo "//npm.pkg.github.com/:_authToken=$(gh auth token)" >> ~/.npmrc     # or paste a PAT
+
+npx @0x5t4l1n/cvedocs build owner/repo --out site   # fetch the repo, write a ready-to-host site
+npx @0x5t4l1n/cvedocs serve site                    # preview at http://127.0.0.1:8080
 ```
 
-Host the `site/` folder anywhere static: GitHub Pages, Netlify, Cloudflare Pages, S3. A GitHub token
-is optional (`--token` or `$GITHUB_TOKEN`); it only raises the API limit from 60 to 5000 requests/hour.
+(PowerShell: use `Add-Content $HOME\.npmrc "..."` for the two lines.) Host `site/` on any static host.
+A GitHub token for the build itself is optional (`--token` or `$GITHUB_TOKEN`): it only raises the API
+limit from 60 to 5000 requests/hour.
+
+No token wanted? Skip npm entirely: the GitHub Pages workflow below needs none.
 
 ## GitHub Pages in 3 steps (automatic, refreshed daily)
 
