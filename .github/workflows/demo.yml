@@ -1,0 +1,20 @@
+# Live demo: CVEDocs documents its own repository at https://0x5t4l1n.github.io/CVEDocs/
+name: demo
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  docs:
+    uses: ./.github/workflows/cvedocs.yml
+    with:
+      framework_ref: main

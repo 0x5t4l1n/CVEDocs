@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Syntax check
+        run: node --check bin/cvedocs.mjs && node --check lib/snapshot.mjs && node --check site/assets/cvedocs.js
+      - name: CLI smoke test
+        run: |
+          node bin/cvedocs.mjs --version
+          node bin/cvedocs.mjs --help
+          ! node bin/cvedocs.mjs build not-a-repo
+      - name: Package contents
+        run: npm pack --dry-run
