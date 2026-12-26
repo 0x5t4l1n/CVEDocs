@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><text x="16" y="22" font-family="Courier New,monospace" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">CD</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#101114"/><circle cx="16" cy="17" r="9.5" fill="none" stroke="#e9b44c" stroke-width="5"/><path d="M12 2h8l-4 7z" fill="#ff4d1d"/></svg>

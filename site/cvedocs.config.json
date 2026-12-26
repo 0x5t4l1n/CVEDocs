@@ -1,4 +1,10 @@
 {
   "repo": "",
-  "staleHours": 24
+  "staleHours": 24,
+  "owner": {
+    "login": "0x5t4l1n",
+    "name": "w4nn4d13.in",
+    "sign": "w4nn4d13",
+    "url": "https://w4nn4d13.in/"
+  }
 }

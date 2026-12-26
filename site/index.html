@@ -7,12 +7,21 @@
 <title>CVEDocs</title>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/cvedocs.css">
 <script src="assets/theme.js"></script>
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="#/" id="brand">CVEDocs</a>
+  <a class="mark" href="#/">
+    <svg class="logo" viewBox="4 8 116 80" width="55" height="38" aria-hidden="true" focusable="false" hidden>
+      <path class="logo-ghost" d="M4 8 26 8 37.2 48.9 49 8 71 8 82.8 48.9 94 8 116 8 94 88 72 88 60 46.3 48 88 26 88Z"/>
+      <path class="logo-top" d="M4 8 26 8 33.1 34 11.2 34ZM49 8 71 8 78.5 34 41.5 34ZM94 8 116 8 108.8 34 86.9 34Z"/>
+      <g class="logo-mid"><path class="logo-hot" d="M12.2 38 34.2 38 39.2 56 17.2 56Z"/><path d="M24.2 38 46.2 38 49.2 48.9 52.3 38 91.7 38 94.8 48.9 97.8 38 119.8 38 114.8 56 74.8 56 72 46.3 69.2 56 29.2 56Z"/></g>
+      <path class="logo-low" d="M18.3 60 56.1 60 48 88 26 88ZM63.9 60 101.7 60 94 88 72 88Z"/>
+    </svg>
+    <span class="brand" id="brand">CVEDocs</span>
+  </a>
   <nav class="links" id="links" aria-label="Primary"></nav>
   <form id="find" class="search" role="search">
     <svg class="si" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
@@ -28,11 +37,15 @@
 </header>
 <div class="cols">
   <aside class="side" aria-label="Files">
-    <div id="tree"></div>
+    <details id="files" open><summary>Browse files</summary><div id="tree"></div></details>
   </aside>
   <main id="content" tabindex="-1"><p class="empty">Loading...</p></main>
 </div>
-<footer class="foot" id="foot"></footer>
+<footer class="foot">
+  <p id="about"></p>
+  <button type="button" class="motion" id="motion" hidden>Pause motion</button>
+  <a class="sign" id="sign" hidden>Home</a>
+</footer>
 <script src="assets/vendor/marked.min.js"></script>
 <script src="assets/vendor/purify.min.js"></script>
 <script src="assets/cvedocs.js"></script>

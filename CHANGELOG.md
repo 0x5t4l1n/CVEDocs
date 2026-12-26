@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- New look in light and dark mode: ink, bone, red and brass, with self-hosted fonts. README images keep their colours.
+- File tree folds away on small screens. Site name stays visible there.
+- `owner` setting for a logo and home link that show only on that account's repositories.
 - Live demo moved to https://cvedocs.w4nn4d13.in/ (custom domain, HTTPS).
 
 ## 1.0.1

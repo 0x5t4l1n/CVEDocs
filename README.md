@@ -6,7 +6,7 @@
 [![Package](https://img.shields.io/badge/npm-%400x5t4l1n%2Fcvedocs-000?labelColor=555)](https://github.com/0x5t4l1n/CVEDocs/pkgs/npm/cvedocs)
 ![Node](https://img.shields.io/badge/node-%3E%3D18-000?labelColor=555)
 
-A tiny, fast, **black-and-white docs site for one GitHub repository**. Point it at a repo and get a
+A tiny, fast **docs site for one GitHub repository**. Point it at a repo and get a
 static site with a stats card, the rendered README, a file tree, syntax-highlighted code with Copy
 buttons, curl/wget one-liners, and search. Light and dark mode. No backend, no front-end build, no CDN.
 
@@ -88,6 +88,12 @@ cvedocs build owner/repo
 - If `data/repo.json` is missing or older than `staleHours` (default 24, set in `cvedocs.config.json`), the browser falls back to the live API (60 requests/hour unauthenticated) and shows a notice when that limit is hit. **Refresh stats** fetches current numbers on demand.
 - Content reflects the default branch at build time.
 
+## Look
+
+Ink, bone, red and brass in light and dark mode, set as CSS variables at the top of `site/assets/cvedocs.css`.
+The `owner` block in `site/cvedocs.config.json` adds a logo, a link and a footer sign, but only on repositories
+that belong to `owner.login`. Everyone else gets the same site without them.
+
 ## Custom domain
 
 **Settings > Pages > Custom domain**, then a DNS `CNAME` record from your subdomain to `<user>.github.io`.
@@ -106,3 +112,4 @@ Verify with `curl -sI https://your.domain/data/repo.json` (expect `200`).
 
 Third-party code, vendored unmodified in `site/assets/vendor/` with its licenses:
 [marked](https://github.com/markedjs/marked) (MIT) and [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0).
+Fonts in `site/assets/fonts/`: Dela Gothic One and Onest, both SIL OFL 1.1, with their licenses.

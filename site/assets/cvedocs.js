@@ -169,8 +169,10 @@
 
   async function viewHome() {
     const r = S.repo; const md = r.readme_path ? await fileText(r.readme_path).catch(() => "") : "";
+    const first = !document.querySelector(".crepo");
     page("", notes(), stats(),
       md ? markdown(md, r.readme_path.includes("/") ? r.readme_path.split("/").slice(0, -1).join("/") : "") : h("p", { class: "empty", text: "No README found." }));
+    if (first && canMove()) document.fonts.ready.then(() => { const el = $(".crepo"); if (el) spin(el); }).catch(console.error);
   }
   function crumbs(p) {
     const parts = p.split("/").filter(Boolean), out = [a("#/", S.repo.name)];
@@ -230,7 +232,9 @@
     page("Find", h("h1", { text: "Find" }), input, out); run(); input.focus();
   }
 
-  // ---- sidebar tree
+  // ---- sidebar tree: always open beside the page, folded away on small screens
+  const wide = matchMedia("(min-width: 900px)"), fold = () => { $("#files").open = wide.matches; };
+  wide.addEventListener("change", fold); fold();
   function tree(cur) {
     const root = {};
     for (const e of S.repo.tree.filter((x) => x.type === "file")) { let n = root; e.path.split("/").forEach((p, i, arr) => { n.k = n.k || {}; n = n.k[p] = n.k[p] || {}; if (i === arr.length - 1) n.e = e; }); }
@@ -239,7 +243,8 @@
       return c.k ? h("li", {}, h("details", { ...(!pre || cur === p || cur.startsWith(p + "/") ? { open: true } : {}) }, h("summary", { text: nm + "/" }), build(c, p)))
         : h("li", {}, h("a", { href: `#/f/${enc(p)}`, ...(cur === p ? { "aria-current": "page" } : {}) }, nm));
     }));
-    $("#tree").replaceChildren(h("div", { class: "tree" }, h("div", { class: "rt" }, a("#/", S.repo.name)), build(root, "")));
+    $("#tree").replaceChildren(h("div", { class: "tree" }, build(root, "")));
+    if (!wide.matches) $("#files").open = false;
   }
 
   async function route() {
@@ -265,12 +270,60 @@
     svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("width", "16"); svg.setAttribute("height", "16"); svg.setAttribute("aria-hidden", "true");
     path.setAttribute("d", ICON[name]); svg.append(path); return svg;
   }
+  function dialMark() {
+    const svg = document.createElementNS(NS, "svg"), turn = document.createElementNS(NS, "g");
+    const add = (to, tag, attrs) => {
+      const el = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      to.append(el);
+    };
+    svg.setAttribute("viewBox", "-110 -110 220 220"); svg.setAttribute("class", "dial"); svg.setAttribute("aria-hidden", "true"); turn.setAttribute("class", "dial-turn");
+    add(turn, "circle", { r: 104, class: "dial-plate" });
+    for (let i = 0; i < 60; i++) add(turn, "path", { d: i % 5 ? "M0-97V-90" : "M0-97V-80", transform: `rotate(${i * 6})`, class: "dial-tick" });
+    add(turn, "circle", { r: 54, class: "dial-knob" }); add(turn, "circle", { r: 37, class: "dial-cap" }); add(turn, "path", { d: "M0-33V-14", class: "dial-line" });
+    svg.append(turn); return svg;
+  }
   function card() {
-    const r = S.repo, item = (ic, href, txt) => h("a", { class: "ci", href, target: "_blank", rel: "noopener noreferrer" }, icon(ic), h("span", { text: txt }));
-    return h("div", { class: "card" }, h("span", { class: "cbadge" }, icon("branch")),
-      h("div", { class: "cbody" }, h("a", { class: "cname", href: r.html_url, target: "_blank", rel: "noopener noreferrer", text: r.full_name }),
-        h("div", { class: "cstats" }, r.latest_tag ? item("tag", `${r.html_url}/tree/${encodeURIComponent(r.latest_tag)}`, r.latest_tag) : null,
-          item("star", `${r.html_url}/stargazers`, String(r.stars)), item("fork", `${r.html_url}/forks`, String(r.forks)))));
+    const r = S.repo, item = (ic, href, txt, label) => h("a", { class: "ci", href, target: "_blank", rel: "noopener noreferrer", "aria-label": label }, icon(ic), h("span", { text: txt }));
+    return h("div", { class: "card" }, h("div", { class: "cbody" },
+      h("a", { class: "cname", href: r.html_url, target: "_blank", rel: "noopener noreferrer" }, h("span", { class: "cowner", text: `${r.full_name.split("/")[0]}/` }), h("span", { class: "crepo", text: r.name })),
+      h("div", { class: "cstats" }, r.latest_tag ? item("tag", `${r.html_url}/tree/${encodeURIComponent(r.latest_tag)}`, r.latest_tag, `Latest tag: ${r.latest_tag}`) : null,
+        item("star", `${r.html_url}/stargazers`, String(r.stars), `Stars: ${r.stars}`), item("fork", `${r.html_url}/forks`, String(r.forks), `Forks: ${r.forks}`))), dialMark());
+  }
+
+  // ---- motion: the repo name spins in like combination wheels, the dial turns with the page
+  const GLYPHS = "ACEHKNRSTX0123456789";
+  function spin(el) {
+    const text = el.textContent, show = h("span", { "aria-hidden": "true" }); let n = 0, last;
+    for (const part of text.split(/(?<=[-_. ])/)) {
+      const word = h("span", { class: part.length < 14 ? "wheel-word" : "" });
+      for (const ch of part) {
+        const turns = 3 + (n % 3), strip = h("span", { class: "wheel-strip" });
+        for (let k = 1; k <= turns; k++) { const g = h("i", { text: GLYPHS[(n * 7 + k * 5) % GLYPHS.length] }); g.style.top = `${-k * 100}%`; strip.append(g); }
+        strip.append(ch); word.append(h("span", { class: "wheel" }, strip));
+        last = strip.animate([{ transform: `translateY(${turns * 100}%)` }, { transform: "none" }], { duration: 1000, delay: n * 35, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "backwards" });
+        n++;
+      }
+      show.append(word);
+    }
+    el.replaceChildren(h("span", { class: "sr", text }), show);
+    if (last) last.onfinish = () => { el.textContent = text; };
+  }
+  const canMove = () => matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  window.addEventListener("scroll", () => { const t = $(".dial-turn"); if (t && canMove()) t.style.transform = `rotate(${window.scrollY * 0.3}deg)`; }, { passive: true });
+
+  // ---- owner branding: shown only on repositories that belong to cfg.owner.login
+  function brand() {
+    const o = S.cfg.owner;
+    if (o?.login?.toLowerCase() !== S.repo.full_name.split("/")[0].toLowerCase()) return;
+    $(".logo").removeAttribute("hidden");
+    const link = h("a", { class: "out", href: o.url, text: o.name }); $("#links").append(link);
+    const sign = $("#sign"); sign.href = o.url; sign.textContent = o.sign || o.name; sign.setAttribute("aria-label", `Go to ${o.name}`); sign.hidden = false;
+    const b = $("#motion"), root = document.documentElement;
+    const still = (on) => { if (on) root.dataset.still = ""; else delete root.dataset.still; b.textContent = on ? "Play motion" : "Pause motion"; };
+    let saved = null; try { saved = localStorage.getItem("logo-still"); } catch {}
+    still(saved === "1"); b.hidden = false;
+    b.onclick = () => { const on = !("still" in root.dataset); still(on); try { localStorage.setItem("logo-still", on ? "1" : "0"); } catch {} };
   }
 
   async function boot() {
@@ -279,7 +332,8 @@
     if (S.repo) {
       $("#brand").textContent = S.repo.name;
       $("#links").replaceChildren(a("#/", "Readme"), a("#/d/", "Files"), a("#/find", "Find"), a(S.repo.html_url, "GitHub"));
-      $("#foot").textContent = `${S.repo.full_name} | ${S.source} ${S.repo.generated_at.slice(0, 10)} | static mirror of the public repository, nothing is executed`;
+      brand();
+      $("#about").textContent = `${S.repo.full_name} | ${S.source} ${S.repo.generated_at.slice(0, 10)} | static mirror of the public repository, nothing is executed`;
     }
     const tb = $("#theme"), sync = () => { const l = document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"; tb.setAttribute("aria-label", l); tb.title = l; };
     sync(); tb.onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("cvedocs-theme", t); } catch {} sync(); };
