@@ -1,7 +1,7 @@
 {
   "name": "@0x5t4l1n/cvedocs",
   "version": "1.0.1",
-  "description": "Lightweight black-and-white static docs site for a GitHub repository: stats card, README, file tree, highlighted code, curl/wget one-liners and search.",
+  "description": "Lightweight static docs site for a GitHub repository: stats card, README, file tree, highlighted code, curl/wget one-liners and search.",
   "type": "module",
   "bin": {
     "cvedocs": "bin/cvedocs.mjs"
