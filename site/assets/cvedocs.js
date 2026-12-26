@@ -172,7 +172,7 @@
     const first = !document.querySelector(".crepo");
     page("", notes(), stats(),
       md ? markdown(md, r.readme_path.includes("/") ? r.readme_path.split("/").slice(0, -1).join("/") : "") : h("p", { class: "empty", text: "No README found." }));
-    if (first && canMove()) document.fonts.ready.then(() => { const el = $(".crepo"); if (el) spin(el); });
+    if (first && canMove()) document.fonts.ready.then(() => { const el = $(".crepo"); if (el) spin(el); }).catch(console.error);
   }
   function crumbs(p) {
     const parts = p.split("/").filter(Boolean), out = [a("#/", S.repo.name)];
@@ -272,7 +272,11 @@
   }
   function dialMark() {
     const svg = document.createElementNS(NS, "svg"), turn = document.createElementNS(NS, "g");
-    const add = (to, tag, attrs) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); to.append(el); };
+    const add = (to, tag, attrs) => {
+      const el = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      to.append(el);
+    };
     svg.setAttribute("viewBox", "-110 -110 220 220"); svg.setAttribute("class", "dial"); svg.setAttribute("aria-hidden", "true"); turn.setAttribute("class", "dial-turn");
     add(turn, "circle", { r: 104, class: "dial-plate" });
     for (let i = 0; i < 60; i++) add(turn, "path", { d: i % 5 ? "M0-97V-90" : "M0-97V-80", transform: `rotate(${i * 6})`, class: "dial-tick" });
@@ -311,15 +315,15 @@
   // ---- owner branding: shown only on repositories that belong to cfg.owner.login
   function brand() {
     const o = S.cfg.owner;
-    if (!o || !o.login || o.login.toLowerCase() !== S.repo.full_name.split("/")[0].toLowerCase()) return;
+    if (o?.login?.toLowerCase() !== S.repo.full_name.split("/")[0].toLowerCase()) return;
     $(".logo").removeAttribute("hidden");
     const link = h("a", { class: "out", href: o.url, text: o.name }); $("#links").append(link);
     const sign = $("#sign"); sign.href = o.url; sign.textContent = o.sign || o.name; sign.setAttribute("aria-label", `Go to ${o.name}`); sign.hidden = false;
     const b = $("#motion"), root = document.documentElement;
-    const still = (on) => { root.toggleAttribute("data-still", on); b.textContent = on ? "Play motion" : "Pause motion"; };
+    const still = (on) => { if (on) root.dataset.still = ""; else delete root.dataset.still; b.textContent = on ? "Play motion" : "Pause motion"; };
     let saved = null; try { saved = localStorage.getItem("logo-still"); } catch {}
     still(saved === "1"); b.hidden = false;
-    b.onclick = () => { const on = !root.hasAttribute("data-still"); still(on); try { localStorage.setItem("logo-still", on ? "1" : "0"); } catch {} };
+    b.onclick = () => { const on = !("still" in root.dataset); still(on); try { localStorage.setItem("logo-still", on ? "1" : "0"); } catch {} };
   }
 
   async function boot() {
